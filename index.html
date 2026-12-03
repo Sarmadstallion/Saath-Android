@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d4aff"><meta name="description" content="Saath — meaningful company for everyday moments.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="styles.css"><title>Saath — Find your company</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#" data-page="discover"><span class="brandmark">S</span> saath</a><button class="avatar" data-page="profile" aria-label="Open profile">U</button></header>
+<main>
+<section class="hero"><p class="eyebrow">GOOD COMPANY, YOUR WAY</p><h1>Make room for<br><span>good moments.</span></h1><p>Meet people for coffee, conversation, events and more.</p>
+<div class="searchbar"><input id="search" placeholder="Search by name, city or activity" aria-label="Search companions"><button id="searchBtn">Search</button></div>
+</section>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-page="discover">Discover</button><button class="tab" data-page="bookings">Bookings</button><button class="tab" data-page="inbox">Inbox</button><button class="tab" data-page="safety">Safety</button>
+</nav>
+<section id="discover" class="page active">
+<div class="sectionhead"><div><p class="eyebrow">YOUR NEXT GOOD MOMENT</p><h2>Discover companions</h2></div></div>
+<div class="filters"><select id="gender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select><select id="city"><option value="all">All cities</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Multan</option></select><select id="activity"><option value="all">Any activity</option><option>Coffee</option><option>Dinner</option><option>Movies</option><option>Walk</option><option>Events</option></select></div>
+<div id="companions" class="cards"></div>
+<p class="note">Demo profiles and prices are illustrative, not real listings.</p>
+</section>
+<section id="bookings" class="page"><p class="eyebrow">YOUR PLANS</p><h2>Booking requests</h2><div id="bookingList" class="empty">Your booking requests will appear here.</div></section>
+<section id="inbox" class="page"><p class="eyebrow">STAY CONNECTED</p><h2>Inbox</h2><div class="panel"><div class="bubble">Welcome to Saath. Messaging will be available when accounts and backend services are connected.</div></div></section>
+<section id="profile" class="page"><p class="eyebrow">YOUR SAATH</p><h2>Your profile</h2><div class="panel"><label>Your display name<input id="displayName" placeholder="Enter your name"></label><label>Your city<select id="profileCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Multan</option></select></label><button id="saveProfile" class="primary">Save profile on this device</button><p id="profileStatus" class="note"></p></div></section>
+<section id="safety" class="page"><p class="eyebrow">RESPECT COMES FIRST</p><h2>Saath safety</h2><div class="safetygrid"><article class="panel"><h3>18+ only</h3><p>Saath is intended only for adults aged 18 and above.</p></article><article class="panel"><h3>Meet in public</h3><p>Choose busy public places and arrange your own transport.</p></article><article class="panel"><h3>Consent & boundaries</h3><p>Every activity must be voluntary. Either person can say no or end a meeting.</p></article><article class="panel"><h3>Keep it respectful</h3><p>No harassment, coercion, illegal activity or sexual-service listings.</p></article></div><p class="note">This prototype does not yet provide identity verification, emergency response or live reporting. Do not treat demo profiles as verified people.</p></section>
+</main>
+<footer>© 2026 Saath · Built around respect and good company</footer>
+<div id="modal" class="modal" aria-hidden="true"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
