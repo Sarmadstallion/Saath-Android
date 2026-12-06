@@ -1,3 +1,11 @@
+const SUPABASE_URL = "https://oisztrrtwvehzsmlwmgc.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_RScVAnr_A-5WNdJQ6JDW6w_nGn6Th0V";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const people=[
 {id:1,name:"Ayesha",gender:"Female",city:"Lahore",age:24,emoji:"🌷",activities:["Coffee","Shopping","Events"],hourly:1800,package:"3 hours · Rs. 4,800",bio:"Enjoys art cafés, bookshops and thoughtful conversations."},
 {id:2,name:"Hamza",gender:"Male",city:"Islamabad",age:27,emoji:"🌿",activities:["Walk","Movies","Coffee"],hourly:1500,package:"2 hours · Rs. 2,800",bio:"Into hiking trails, films and exploring new food spots."},
