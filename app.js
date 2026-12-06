@@ -26,3 +26,59 @@ function renderBookings(){$("#bookingList").innerHTML=bookings.length?bookings.s
 $("#saveProfile").onclick=()=>{localStorage.setItem("saathProfile",JSON.stringify({name:$("#displayName").value,city:$("#profileCity").value}));$("#profileStatus").textContent="Saved on this device."};let prof=JSON.parse(localStorage.getItem("saathProfile")||"{}");$("#displayName").value=prof.name||"";$("#profileCity").value=prof.city||"Lahore";
 renderPeople();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+
+// SAATH SIGNUP SYSTEM
+$("#signupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = $("#signupName").value.trim();
+  const email = $("#signupEmail").value.trim();
+  const password = $("#signupPassword").value;
+
+  $("#authMessage").textContent = "Creating your account...";
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        display_name: name
+      }
+    }
+  });
+
+  if (error) {
+    $("#authMessage").textContent = error.message;
+    return;
+  }
+
+  $("#authMessage").textContent =
+    data.session
+      ? "Account created successfully! You are logged in."
+      : "Account created! Please check your email and confirm your account.";
+});
+
+
+// SAATH LOGIN SYSTEM
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = $("#loginEmail").value.trim();
+  const password = $("#loginPassword").value;
+
+  $("#authMessage").textContent = "Logging in...";
+
+  const { data, error } = await sb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    $("#authMessage").textContent = error.message;
+    return;
+  }
+
+  $("#authMessage").textContent =
+    "Welcome to Saath! Login successful.";
+});
