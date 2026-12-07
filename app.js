@@ -92,7 +92,10 @@ $("#signupForm").addEventListener("submit", async (e) => {
   const password = $("#signupPassword").value;
 
   const accountType = $("#signupAccountType").value;
-
+if (!accountType) {
+  $("#authMessage").textContent = "Please select an account type.";
+  return;
+}
   $("#authMessage").textContent = "Creating your account...";
 
   const { data, error } = await sb.auth.signUp({
