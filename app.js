@@ -102,11 +102,12 @@ if (!accountType) {
     email,
     password,
     options: {
+  emailRedirectTo: "https://sarmadstallion.github.io/Saath-Android/",
   data: {
     display_name: name,
     account_type: accountType
   }
-}
+    }
   });
 
   if (error) {
