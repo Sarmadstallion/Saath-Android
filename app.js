@@ -166,6 +166,19 @@ async function checkLoginSession() {
 
   const authSection = $("#authSection");
 
+  const params = new URLSearchParams(window.location.hash.substring(1));
+
+  if (params.get("type") === "signup" && params.get("access_token")) {
+    $("#authMessage").textContent =
+      "Email verified successfully! Welcome to Saath.";
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+  }
+
   if (data.session) {
     authSection.style.display = "none";
     authSection.hidden = true;
