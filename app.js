@@ -91,6 +91,8 @@ $("#signupForm").addEventListener("submit", async (e) => {
   const email = $("#signupEmail").value.trim();
   const password = $("#signupPassword").value;
 
+  const accountType = $("#signupAccountType").value;
+
   $("#authMessage").textContent = "Creating your account...";
 
   const { data, error } = await sb.auth.signUp({
