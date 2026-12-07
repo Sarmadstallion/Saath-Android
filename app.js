@@ -84,5 +84,10 @@ $("#loginForm").addEventListener("submit", async (e) => {
 
 
   $("#authSection").style.display = "none";
+
+  document.getElementById("authSection").hidden = true;
+
+
+  
 showPage("discover");
 });
