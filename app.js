@@ -81,4 +81,8 @@ $("#loginForm").addEventListener("submit", async (e) => {
 
   $("#authMessage").textContent =
     "Welcome to Saath! Login successful.";
+
+
+  $("#authSection").style.display = "none";
+showPage("discover");
 });
