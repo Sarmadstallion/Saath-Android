@@ -99,10 +99,11 @@ $("#signupForm").addEventListener("submit", async (e) => {
     email,
     password,
     options: {
-      data: {
-        display_name: name
-      }
-    }
+  data: {
+    display_name: name,
+    account_type: accountType
+  }
+}
   });
 
   if (error) {
