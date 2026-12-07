@@ -82,7 +82,6 @@ $("#loginForm").addEventListener("submit", async (e) => {
   $("#authMessage").textContent =
     "Welcome to Saath! Login successful.";
 
-alert("Login redirect code is running");
   $("#authSection").style.display = "none";
 
   document.getElementById("authSection").hidden = true;
@@ -91,3 +90,28 @@ alert("Login redirect code is running");
   
 showPage("discover");
 });
+
+
+
+// SAATH AUTOMATIC LOGIN SYSTEM
+async function checkLoginSession() {
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    $("#authMessage").textContent = error.message;
+    return;
+  }
+
+  const authSection = $("#authSection");
+
+  if (data.session) {
+    authSection.style.display = "none";
+    authSection.hidden = true;
+    showPage("discover");
+  } else {
+    authSection.hidden = false;
+    authSection.style.display = "";
+  }
+}
+
+checkLoginSession();
