@@ -82,7 +82,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
   $("#authMessage").textContent =
     "Welcome to Saath! Login successful.";
 
-
+alert("Login redirect code is running");
   $("#authSection").style.display = "none";
 
   document.getElementById("authSection").hidden = true;
