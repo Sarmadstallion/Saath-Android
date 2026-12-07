@@ -6,7 +6,7 @@ const sb = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const people=[
+let people=[
 {id:1,name:"Ayesha",gender:"Female",city:"Lahore",age:24,emoji:"🌷",activities:["Coffee","Shopping","Events"],hourly:1800,package:"3 hours · Rs. 4,800",bio:"Enjoys art cafés, bookshops and thoughtful conversations."},
 {id:2,name:"Hamza",gender:"Male",city:"Islamabad",age:27,emoji:"🌿",activities:["Walk","Movies","Coffee"],hourly:1500,package:"2 hours · Rs. 2,800",bio:"Into hiking trails, films and exploring new food spots."},
 {id:3,name:"Zara",gender:"Female",city:"Karachi",age:25,emoji:"☀️",activities:["Dinner","Events","Coffee"],hourly:2000,package:"3 hours · Rs. 5,200",bio:"Loves live music, seaside walks and trying new restaurants."},
@@ -17,6 +17,61 @@ const people=[
 const $=s=>document.querySelector(s);let bookings=JSON.parse(localStorage.getItem("saathBookings")||"[]");
 function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="bookings")renderBookings();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+
+// LOAD COMPANIONS FROM SUPABASE
+async function loadCompanions() {
+  const { data: companions, error } = await sb
+    .from("companion_profiles")
+    .select("user_id, bio, gender, hourly_rate, package_description")
+    .eq("is_active", true);
+
+  if (error) {
+    console.error("Companion loading error:", error);
+    return;
+  }
+
+  if (!companions || companions.length === 0) {
+    console.log("No active companions found.");
+    return;
+  }
+
+  const userIds = companions.map(p => p.user_id);
+
+  const { data: profiles, error: profileError } = await sb
+    .from("profiles")
+    .select("id, display_name, city")
+    .in("id", userIds);
+
+  if (profileError) {
+    console.error("Profile loading error:", profileError);
+    return;
+  }
+
+  people = companions.map((p, index) => {
+    const profile = profiles.find(x => x.id === p.user_id);
+
+    return {
+      id: index + 1000,
+      name: profile?.display_name || "Companion",
+      gender: p.gender,
+      city: profile?.city || "",
+      age: "",
+      emoji: p.gender === "Male" ? "🌿" : "🌷",
+      activities: ["Coffee", "Walk", "Conversation"],
+      hourly: Number(p.hourly_rate),
+      package: p.package_description || "Contact for package details",
+      bio: p.bio || ""
+    };
+  });
+
+  renderPeople();
+}
+
+
+
+
+
 function renderPeople(){let q=$("#search").value.toLowerCase(),g=$("#gender").value,c=$("#city").value,a=$("#activity").value;let list=people.filter(p=>(g==="all"||p.gender===g)&&(c==="all"||p.city===c)&&(a==="all"||p.activities.includes(a))&&(`${p.name} ${p.city} ${p.activities.join(" ")}`.toLowerCase().includes(q)));$("#companions").innerHTML=list.length?list.map(p=>`<article class="person"><div class="portrait">${p.emoji}</div><div class="personbody"><h3>${p.name}, ${p.age}</h3><p class="meta">${p.city} · ${p.gender}</p><div class="tags">${p.activities.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="price">Rs. ${p.hourly.toLocaleString("en-PK")} / hour</div><button data-book="${p.id}">View & request</button></div></article>`).join(""):'<div class="empty">No companions match these filters. Try another city or activity.</div>';document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>openBooking(+b.dataset.book))}
 ["search","gender","city","activity"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderPeople));$("#searchBtn").onclick=renderPeople;
 function openBooking(id){let p=people.find(x=>x.id===id);$("#modalBody").innerHTML=`<p class="eyebrow">COMPANION PROFILE</p><h2>${p.emoji} ${p.name}, ${p.age}</h2><p class="meta">${p.city} · ${p.gender}</p><p>${p.bio}</p><p><b>Interests:</b> ${p.activities.join(", ")}</p><p><b>Hourly:</b> Rs. ${p.hourly.toLocaleString("en-PK")} · <b>Package:</b> ${p.package}</p><form id="bookingForm"><label>Activity<select name="activity" required>${p.activities.map(a=>`<option>${a}</option>`).join("")}</select></label><label>Date<input name="date" type="date" min="${new Date().toISOString().slice(0,10)}" required></label><label>Start time<input name="time" type="time" required></label><label>Duration<select name="duration"><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>Fixed package (confirm details)</option></select></label><label>Message<textarea name="message" placeholder="Share a little about your plan"></textarea></label><button class="primary">Save booking request</button></form><p class="note">Demo only: this saves a request on this device. It does not contact the companion or confirm a booking.</p>`;$("#modal").classList.add("open");$("#modal").setAttribute("aria-hidden","false");$("#bookingForm").onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));bookings.push({person:p.name,...d,status:"Draft request"});localStorage.setItem("saathBookings",JSON.stringify(bookings));closeModal();showPage("bookings")}}
@@ -114,4 +169,4 @@ async function checkLoginSession() {
   }
 }
 
-checkLoginSession();
+checkLoginSession().then(loadCompanions);
