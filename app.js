@@ -156,6 +156,10 @@ showPage("discover");
 
 
 // SAATH AUTOMATIC LOGIN SYSTEM
+const verificationRedirect =
+  new URLSearchParams(window.location.search).has("code") ||
+  new URLSearchParams(window.location.hash.substring(1)).get("type") === "signup";
+
 async function checkLoginSession() {
   const { data, error } = await sb.auth.getSession();
 
@@ -165,12 +169,13 @@ async function checkLoginSession() {
   }
 
   const authSection = $("#authSection");
+  const verificationMessage = $("#verificationMessage");
 
-  const params = new URLSearchParams(window.location.hash.substring(1));
-
-  if (params.get("type") === "signup" && params.get("access_token")) {
-    $("#authMessage").textContent =
+  if (verificationRedirect && data.session) {
+    verificationMessage.textContent =
       "Email verified successfully! Welcome to Saath.";
+
+    verificationMessage.hidden = false;
 
     window.history.replaceState(
       {},
