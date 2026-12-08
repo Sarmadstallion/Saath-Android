@@ -98,6 +98,47 @@ $("#signupForm").addEventListener("submit", async (e) => {
 const dateOfBirth = $("#signupDOB").value;
 
 
+
+
+  const phoneRegex = /^(03[0-9]{9}|\+923[0-9]{9})$/;
+
+if (!phoneRegex.test(phoneNumber)) {
+  $("#authMessage").textContent =
+    "Please enter a valid Pakistani mobile number.";
+  return;
+}
+
+if (!dateOfBirth) {
+  $("#authMessage").textContent =
+    "Please enter your date of birth.";
+  return;
+}
+
+const birthDate = new Date(dateOfBirth + "T00:00:00Z");
+const today = new Date();
+
+let age = today.getUTCFullYear() - birthDate.getUTCFullYear();
+
+if (
+  today.getUTCMonth() < birthDate.getUTCMonth() ||
+  (today.getUTCMonth() === birthDate.getUTCMonth() &&
+   today.getUTCDate() < birthDate.getUTCDate())
+) {
+  age--;
+}
+
+if (isNaN(birthDate.getTime()) || age < 18 || birthDate > today) {
+  $("#authMessage").textContent =
+    "Saath is only available to people aged 18 or above.";
+  return;
+}
+
+
+
+
+
+
+
   
 if (!accountType) {
   $("#authMessage").textContent = "Please select an account type.";
