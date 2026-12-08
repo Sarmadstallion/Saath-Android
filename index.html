@@ -13,57 +13,58 @@
     <p>Create your account or sign in to continue.</p>
 
     <form id="signupForm">
-      <h3>Create Account</h3>
-      <input id="signupName" type="text" placeholder="Your name" required>
-      <input id="signupEmail" type="email" placeholder="Email address" required>
-      <input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+    
+<form id="signupForm">
+  <h3>Create Account</h3>
 
+  <input
+    id="signupName"
+    type="text"
+    placeholder="Your name"
+    required
+  >
 
+  <input
+    id="signupEmail"
+    type="email"
+    placeholder="Email address"
+    required
+  >
 
+  <input
+    id="signupPassword"
+    type="password"
+    placeholder="Password (minimum 6 characters)"
+    minlength="6"
+    required
+  >
 
-      <select id="signupAccountType" required>
+  <select id="signupAccountType" required>
+    <option value="">Select account type</option>
+    <option value="customer">Customer</option>
+    <option value="companion">Companion</option>
+    <option value="both">Both</option>
+  </select>
 
+  <input
+    id="signupPhone"
+    type="tel"
+    placeholder="Mobile number (03XXXXXXXXX)"
+    pattern="(03[0-9]{9}|\+923[0-9]{9})"
+    title="Enter a valid Pakistani mobile number"
+    required
+  >
 
-        <input
-  id="signupPhone"
-  type="tel"
-  placeholder="Mobile number (03XXXXXXXXX)"
-  pattern="(03[0-9]{9}|\+923[0-9]{9})"
-  title="Enter a valid Pakistani mobile number"
-  required
->
+  <label for="signupDOB">Date of Birth</label>
+  <input
+    id="signupDOB"
+    type="date"
+    required
+  >
 
-<label for="signupDOB">Date of Birth</label>
-<input
-  id="signupDOB"
-  type="date"
-  required
-><input
-  id="signupPhone"
-  type="tel"
-  placeholder="Mobile number (03XXXXXXXXX)"
-  pattern="(03[0-9]{9}|\+923[0-9]{9})"
-  title="Enter a valid Pakistani mobile number"
-  required
->
+  <button type="submit" class="primary">Sign Up</button>
+</form>
 
-<label for="signupDOB">Date of Birth</label>
-<input
-  id="signupDOB"
-  type="date"
-  required
->
-
-
-
-        
-  <option value="">Select account type</option>
-  <option value="customer">Customer</option>
-  <option value="companion">Companion</option>
-  <option value="both">Both</option>
-      </select>
-      <button type="submit" class="primary">Sign Up</button>
-    </form>
 
     <hr>
 
