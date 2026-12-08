@@ -92,6 +92,13 @@ $("#signupForm").addEventListener("submit", async (e) => {
   const password = $("#signupPassword").value;
 
   const accountType = $("#signupAccountType").value;
+
+
+  const phoneNumber = $("#signupPhone").value.trim();
+const dateOfBirth = $("#signupDOB").value;
+
+
+  
 if (!accountType) {
   $("#authMessage").textContent = "Please select an account type.";
   return;
