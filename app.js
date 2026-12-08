@@ -152,8 +152,11 @@ if (!accountType) {
     options: {
   emailRedirectTo: "https://sarmadstallion.github.io/Saath-Android/",
   data: {
-    display_name: name,
-    account_type: accountType
+  display_name: name,
+  account_type: accountType,
+  phone_number: phoneNumber,
+  date_of_birth: dateOfBirth,
+  age_confirmed: true
   }
     }
   });
