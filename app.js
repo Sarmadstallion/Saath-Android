@@ -67,7 +67,45 @@ async function loadCompanions() {
 
 
 
-function renderPeople(){let q=$("#search").value.toLowerCase(),g=$("#gender").value,c=$("#city").value,a=$("#activity").value;let list=people.filter(p=>(g==="all"||p.gender===g)&&(c==="all"||p.city===c)&&(a==="all"||p.activities.includes(a))&&(`${p.name} ${p.city} ${p.activities.join(" ")}`.toLowerCase().includes(q)));$("#companions").innerHTML=list.length?list.map(p=>`<article class="person"><div class="portrait">${p.emoji}</div><div class="personbody"><h3>${p.age ? `${p.name}, ${p.age}` : p.name}</h3><p class="meta">${p.city} · ${p.gender}</p><div class="tags">${p.activities.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="price">Rs. ${p.hourly.toLocaleString("en-PK")} / hour</div><button data-book="${p.id}">View & request</button></div></article>`).join(""):'<div class="empty">No companions match these filters. Try another city or activity.</div>';document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>openBooking(+b.dataset.book))}
+
+function renderPeople() {
+  let q = $("#search").value.toLowerCase();
+  let g = $("#gender").value;
+  let c = $("#city").value;
+  let a = $("#activity").value;
+
+  let list = people.filter(p =>
+    (g === "all" || p.gender === g) &&
+    (c === "all" || p.city === c) &&
+    (a === "all" || p.activities.includes(a)) &&
+    (`${p.name} ${p.city} ${p.activities.join(" ")}`.toLowerCase().includes(q)
+  ));
+
+  $("#companions").innerHTML = list.length
+    ? list.map(p => `
+      <article class="person">
+        <div class="portrait">${p.emoji}</div>
+        <div class="personbody">
+          <h3>${p.name}</h3>
+          <p class="meta">${p.city} · ${p.gender}</p>
+          <p>${p.bio || "Profile description not added yet."}</p>
+          <div class="price">
+            Rs. ${p.hourly.toLocaleString("en-PK")} / hour
+          </div>
+          <p class="meta">
+            ${p.package || "Package details not added yet."}
+          </p>
+          <button data-book="${p.id}">View & request</button>
+        </div>
+      </article>
+    `).join("")
+    : '<div class="empty">No companions match these filters.</div>';
+
+  document.querySelectorAll("[data-book]").forEach(b =>
+    b.onclick = () => openBooking(+b.dataset.book)
+  );
+}
+
 ["search","gender","city","activity"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderPeople));$("#searchBtn").onclick=renderPeople;
 function openBooking(id){let p=people.find(x=>x.id===id);$("#modalBody").innerHTML=`<p class="eyebrow">COMPANION PROFILE</p><h2>${p.emoji} ${p.name}, ${p.age}</h2><p class="meta">${p.city} · ${p.gender}</p><p>${p.bio}</p><p><b>Interests:</b> ${p.activities.join(", ")}</p><p><b>Hourly:</b> Rs. ${p.hourly.toLocaleString("en-PK")} · <b>Package:</b> ${p.package}</p><form id="bookingForm"><label>Activity<select name="activity" required>${p.activities.map(a=>`<option>${a}</option>`).join("")}</select></label><label>Date<input name="date" type="date" min="${new Date().toISOString().slice(0,10)}" required></label><label>Start time<input name="time" type="time" required></label><label>Duration<select name="duration"><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>Fixed package (confirm details)</option></select></label><label>Message<textarea name="message" placeholder="Share a little about your plan"></textarea></label><button class="primary">Save booking request</button></form><p class="note">Demo only: this saves a request on this device. It does not contact the companion or confirm a booking.</p>`;$("#modal").classList.add("open");$("#modal").setAttribute("aria-hidden","false");$("#bookingForm").onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));bookings.push({person:p.name,...d,status:"Draft request"});localStorage.setItem("saathBookings",JSON.stringify(bookings));closeModal();showPage("bookings")}}
 function closeModal(){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true")}
