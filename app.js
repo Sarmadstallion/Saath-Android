@@ -29,7 +29,7 @@ async function loadCompanions() {
   renderPeople();
   return;
   }
-  }
+  
 
   const userIds = companions.map(p => p.user_id);
 
