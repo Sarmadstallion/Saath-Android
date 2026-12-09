@@ -87,7 +87,10 @@
 <div class="searchbar"><input id="search" placeholder="Search by name, city or activity" aria-label="Search companions"><button id="searchBtn">Search</button></div>
 </section>
 <nav class="tabs" aria-label="Main navigation">
+
 <button class="tab active" data-page="discover">Discover</button><button class="tab" data-page="bookings">Bookings</button><button class="tab" data-page="inbox">Inbox</button><button class="tab" data-page="safety">Safety</button>
+
+  <button class="tab" data-page="verification">Verification</button>
 </nav>
 <section id="discover" class="page active">
 <div class="sectionhead"><div><p class="eyebrow">YOUR NEXT GOOD MOMENT</p><h2>Discover companions</h2></div></div>
@@ -98,7 +101,36 @@
 <section id="bookings" class="page"><p class="eyebrow">YOUR PLANS</p><h2>Booking requests</h2><div id="bookingList" class="empty">Your booking requests will appear here.</div></section>
 <section id="inbox" class="page"><p class="eyebrow">STAY CONNECTED</p><h2>Inbox</h2><div class="panel"><div class="bubble">Welcome to Saath. Messaging will be available when accounts and backend services are connected.</div></div></section>
 <section id="profile" class="page"><p class="eyebrow">YOUR SAATH</p><h2>Your profile</h2><div class="panel"><label>Your display name<input id="displayName" placeholder="Enter your name"></label><label>Your city<select id="profileCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Multan</option></select></label><button id="saveProfile" class="primary">Save profile on this device</button><p id="profileStatus" class="note"></p></div></section>
-<section id="safety" class="page"><p class="eyebrow">RESPECT COMES FIRST</p><h2>Saath safety</h2><div class="safetygrid"><article class="panel"><h3>18+ only</h3><p>Saath is intended only for adults aged 18 and above.</p></article><article class="panel"><h3>Meet in public</h3><p>Choose busy public places and arrange your own transport.</p></article><article class="panel"><h3>Consent & boundaries</h3><p>Every activity must be voluntary. Either person can say no or end a meeting.</p></article><article class="panel"><h3>Keep it respectful</h3><p>No harassment, coercion, illegal activity or sexual-service listings.</p></article></div><p class="note">This prototype does not yet provide identity verification, emergency response or live reporting. Do not treat demo profiles as verified people.</p></section>
+
+  <section id="verification" class="page">
+  <p class="eyebrow">TEST MODE ONLY</p>
+  <h2>Demo identity journey</h2>
+
+  <div class="panel">
+    <p><strong>Demo Verification — Not Real Verification</strong></p>
+
+    <p>
+      This temporary simulation helps us test the Saath verification
+      screen while real verification is not connected.
+      It does not check anyone's identity or approve access to Saath.
+    </p>
+
+    <h3 id="demoVerificationStatus">NOT COMPLETED</h3>
+
+    <div id="demoVerificationDetails"></div>
+
+    <button id="runDemoVerification" class="primary" type="button">
+      Run demo checks
+    </button>
+
+    <button id="resetDemoVerification" class="primary" type="button" hidden>
+      Reset demo result
+    </button>
+  </div>
+  </section>
+  
+  
+  <section id="safety" class="page"><p class="eyebrow">RESPECT COMES FIRST</p><h2>Saath safety</h2><div class="safetygrid"><article class="panel"><h3>18+ only</h3><p>Saath is intended only for adults aged 18 and above.</p></article><article class="panel"><h3>Meet in public</h3><p>Choose busy public places and arrange your own transport.</p></article><article class="panel"><h3>Consent & boundaries</h3><p>Every activity must be voluntary. Either person can say no or end a meeting.</p></article><article class="panel"><h3>Keep it respectful</h3><p>No harassment, coercion, illegal activity or sexual-service listings.</p></article></div><p class="note">This prototype does not yet provide identity verification, emergency response or live reporting. Do not treat demo profiles as verified people.</p></section>
 </main>
 <footer>© 2026 Saath · Built around respect and good company</footer>
 <div id="modal" class="modal" aria-hidden="true"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><div id="modalBody"></div></div></div>
