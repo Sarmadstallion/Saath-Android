@@ -246,3 +246,66 @@ async function checkLoginSession() {
 }
 
 checkLoginSession().then(loadCompanions);
+
+
+
+// SAATH DEMO VERIFICATION — SIMULATION ONLY
+// No real identity, CNIC, selfie, liveness or face match is checked.
+
+const DEMO_VERIFICATION_KEY = "saathDemoVerification";
+
+function renderDemoVerification() {
+  const result = JSON.parse(
+    localStorage.getItem(DEMO_VERIFICATION_KEY) || "null"
+  );
+
+  const status = document.getElementById("demoVerificationStatus");
+  const details = document.getElementById("demoVerificationDetails");
+  const runButton = document.getElementById("runDemoVerification");
+  const resetButton = document.getElementById("resetDemoVerification");
+
+  if (!status || !details || !runButton || !resetButton) return;
+
+  if (result && result.demoPassed === true) {
+    status.textContent = "DEMO PASSED — NOT REAL VERIFICATION";
+    details.innerHTML = `
+      <p>Simulated checks completed for interface testing only:</p>
+      <ul>
+        <li>Email step — simulated</li>
+        <li>Pakistani mobile step — simulated</li>
+        <li>18+ age step — not an identity check</li>
+        <li>CNIC document check — simulated, no document collected</li>
+        <li>Live selfie and liveness — simulated, no camera used</li>
+        <li>Face match — simulated, no face comparison performed</li>
+      </ul>
+      <p class="note">This result is stored only in this browser. It does not prove identity or make this account verified.</p>
+    `;
+    runButton.hidden = true;
+    resetButton.hidden = false;
+  } else {
+    status.textContent = "NOT COMPLETED";
+    details.innerHTML = `
+      <p>Run a simulation to preview the verification journey.</p>
+      <p class="note">Demo only. No CNIC, selfie, OTP or sensitive evidence is requested. This does not verify a person.</p>
+    `;
+    runButton.hidden = false;
+    resetButton.hidden = true;
+  }
+}
+
+document.getElementById("runDemoVerification")?.addEventListener("click", () => {
+  localStorage.setItem(DEMO_VERIFICATION_KEY, JSON.stringify({
+    demoPassed: true,
+    label: "DEMO PASSED — NOT REAL VERIFICATION",
+    completedAt: new Date().toISOString()
+  }));
+  renderDemoVerification();
+});
+
+document.getElementById("resetDemoVerification")?.addEventListener("click", () => {
+  localStorage.removeItem(DEMO_VERIFICATION_KEY);
+  renderDemoVerification();
+});
+
+renderDemoVerification();
+
