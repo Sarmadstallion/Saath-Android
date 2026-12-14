@@ -134,6 +134,32 @@
     <h3>Complete your companion profile</h3>
     <p>Create your profile to introduce yourself to the Saath community.</p>
     <p id="companionProfileStatus">Your profile is not submitted yet.</p>
+
+
+
+    <form id="companionProfileForm">
+
+  <label>About yourself
+    <textarea id="companionBio" placeholder="Introduce yourself..." required></textarea>
+  </label>
+
+  <label>Hourly rate (PKR)
+    <input id="companionRate" type="number" min="1" placeholder="1000" required>
+  </label>
+
+  <label>Activities you enjoy
+    <input id="companionActivities" type="text" placeholder="Coffee, Dinner, Walk">
+  </label>
+
+  <label>Profile photo
+    <input id="companionPhotos" type="file" accept="image/*" multiple required>
+  </label>
+
+  <button type="submit" class="primary">Submit profile for review</button>
+
+</form>
+
+    
   </div>
 </section>
 
