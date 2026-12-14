@@ -126,6 +126,9 @@ $("#signupForm").addEventListener("submit", async (e) => {
 
   const accountType = $("#signupAccountType").value;
 
+  const gender = $("#signupGender").value;
+const city = $("#signupCity").value;
+
 
   const phoneNumber = $("#signupPhone").value.trim();
 const dateOfBirth = $("#signupDOB").value;
@@ -186,10 +189,12 @@ if (!accountType) {
   emailRedirectTo: "https://sarmadstallion.github.io/Saath-Android/",
   data: {
   display_name: name,
-  account_type: accountType,
-  phone_number: phoneNumber,
-  date_of_birth: dateOfBirth,
-  age_confirmed: true
+account_type: accountType,
+phone_number: phoneNumber,
+date_of_birth: dateOfBirth,
+gender: gender,
+city: city,
+age_confirmed: true
   }
     }
   });
