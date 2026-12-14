@@ -9,6 +9,11 @@ const sb = window.supabase.createClient(
 let people=[];
 const $=s=>document.querySelector(s);let bookings=JSON.parse(localStorage.getItem("saathBookings")||"[]");
 function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="bookings")renderBookings();window.scrollTo({top:0,behavior:"smooth"})}
+
+function isCompanionAccount(accountType) {
+  return accountType === "companion" || accountType === "both";
+}
+
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 
