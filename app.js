@@ -126,6 +126,8 @@ $("#signupForm").addEventListener("submit", async (e) => {
 
   const accountType = $("#signupAccountType").value;
 
+  
+
   const gender = $("#signupGender").value;
 const city = $("#signupCity").value;
 
@@ -172,7 +174,10 @@ if (isNaN(birthDate.getTime()) || age < 18 || birthDate > today) {
 
 
 
-
+if (!gender || !city) {
+  $("#authMessage").textContent = "Please select your gender and city.";
+  return;
+}
 
 
   
